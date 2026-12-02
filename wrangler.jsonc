@@ -1,0 +1,11 @@
+{
+  // אתר סטטי המוגש כ-Worker עם Static Assets.
+  // Cloudflare Workers Builds מזהה את הקובץ הזה אוטומטית בכל דחיפה ל-main.
+  "name": "nagariyat-alon",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./public",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "single-page-application"
+  }
+}

@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>נגריית אלון ובן</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&family=Assistant:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+/* פריסה: עמוד נחיתה בעמודה אחת, גריד א-סימטרי בכל מקטע, רוחב תוכן 1120px */
+:root{
+  --ink:#1c2420;
+  --ink-soft:#4a554e;
+  --paper:#f7f4ec;
+  --paper-raised:#fffdf7;
+  --oak:#a3682c;
+  --oak-deep:#7d4e1f;
+  --sage:#6f8276;
+  --line:#ddd7c7;
+  --shadow:0 1px 2px rgba(28,36,32,.06),0 12px 32px rgba(28,36,32,.07);
+  --display:"Frank Ruhl Libre",-apple-system,"Times New Roman",serif;
+  --body:"Assistant",-apple-system,"Segoe UI",Arial,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --ink:#ece7da;
+    --ink-soft:#a8b0a7;
+    --paper:#141a17;
+    --paper-raised:#1c231f;
+    --oak:#d19a56;
+    --oak-deep:#e0b579;
+    --sage:#8fa394;
+    --line:#2d3630;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 14px 36px rgba(0,0,0,.35);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --ink:#ece7da;
+  --ink-soft:#a8b0a7;
+  --paper:#141a17;
+  --paper-raised:#1c231f;
+  --oak:#d19a56;
+  --oak-deep:#e0b579;
+  --sage:#8fa394;
+  --line:#2d3630;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 14px 36px rgba(0,0,0,.35);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--body);
+  font-size:17px;
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:var(--display);font-weight:700;text-wrap:balance;margin:0;line-height:1.15}
+a{color:inherit}
+.eyebrow{
+  font-size:13px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--sage);font-weight:700;margin:0 0 14px
+}
+
+/* כותרת עליונה */
+header{
+  position:sticky;top:0;z-index:20;
+  background:color-mix(in srgb,var(--paper) 88%,transparent);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.bar{display:flex;align-items:center;gap:18px;padding:14px 0}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:900;font-size:20px;letter-spacing:-.01em}
+.logo svg{width:28px;height:28px;flex:none}
+nav{margin-inline-start:auto;display:flex;gap:22px;align-items:center}
+nav a{text-decoration:none;font-weight:600;font-size:15px;color:var(--ink-soft)}
+nav a:hover{color:var(--oak)}
+.theme-btn{
+  border:1px solid var(--line);background:none;color:var(--ink-soft);
+  border-radius:999px;width:36px;height:36px;cursor:pointer;font-size:15px;line-height:1;
+}
+.theme-btn:hover{border-color:var(--oak);color:var(--oak)}
+@media(max-width:760px){nav .hide-sm{display:none}}
+
+/* גיבור */
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;padding:64px 0 56px}
+.hero h1{font-size:clamp(38px,6vw,60px);font-weight:900;letter-spacing:-.02em}
+.hero p.lead{font-size:20px;color:var(--ink-soft);max-width:34em;margin:20px 0 0;font-weight:300}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:13px 24px;border-radius:4px;text-decoration:none;
+  font-weight:700;font-size:16px;border:1px solid transparent;cursor:pointer;
+  font-family:var(--body);
+}
+.btn-primary{background:var(--oak);color:#fff}
+.btn-primary:hover{background:var(--oak-deep)}
+:root[data-theme="dark"] .btn-primary,
+:root:not([data-theme="light"]) .btn-primary{color:#17201b}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]) .btn-primary{color:#fff}}
+.btn-ghost{border-color:var(--line);color:var(--ink)}
+.btn-ghost:hover{border-color:var(--oak);color:var(--oak)}
+.facts{display:flex;gap:28px;margin-top:34px;flex-wrap:wrap}
+.fact b{display:block;font-family:var(--display);font-size:28px;font-weight:900;color:var(--oak)}
+.fact span{font-size:14px;color:var(--ink-soft)}
+.hero-art{
+  border-radius:6px;overflow:hidden;border:1px solid var(--line);
+  box-shadow:var(--shadow);background:var(--paper-raised);
+}
+.hero-art canvas{display:block;width:100%;height:auto}
+@media(max-width:860px){.hero{grid-template-columns:1fr;gap:32px;padding:40px 0}}
+
+/* מקטעים */
+section{padding:56px 0;border-top:1px solid var(--line)}
+.sec-head{max-width:40em;margin-bottom:34px}
+.sec-head h2{font-size:clamp(26px,3.6vw,36px)}
+.sec-head p{color:var(--ink-soft);margin:12px 0 0;font-weight:300}
+
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{
+  background:var(--paper-raised);border:1px solid var(--line);border-radius:6px;
+  padding:26px 24px;display:flex;flex-direction:column;gap:10px;
+}
+.card h3{font-size:21px}
+.card p{margin:0;color:var(--ink-soft);font-size:16px}
+.card .tag{
+  margin-top:auto;padding-top:12px;font-size:13px;font-weight:700;color:var(--oak);
+  font-variant-numeric:tabular-nums;
+}
+@media(max-width:860px){.cards{grid-template-columns:1fr}}
+
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;counter-reset:s}
+.step{border-top:3px solid var(--oak);padding-top:16px}
+.step b{display:block;font-family:var(--display);font-size:15px;color:var(--sage);margin-bottom:6px}
+.step h3{font-size:18px;margin-bottom:6px}
+.step p{margin:0;font-size:15px;color:var(--ink-soft)}
+@media(max-width:860px){.steps{grid-template-columns:1fr 1fr}}
+@media(max-width:460px){.steps{grid-template-columns:1fr}}
+
+/* גלריה נגללת */
+.gallery{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}
+.shot{
+  min-width:min(320px,78vw);flex:0 0 auto;scroll-snap-align:start;
+  background:var(--paper-raised);border:1px solid var(--line);border-radius:6px;overflow:hidden;
+}
+.shot svg{display:block;width:100%;height:190px}
+.shot .cap{padding:14px 16px}
+.shot .cap h3{font-size:17px}
+.shot .cap p{margin:4px 0 0;font-size:14px;color:var(--ink-soft);font-variant-numeric:tabular-nums}
+.gal-nav{display:flex;gap:8px;margin-top:14px}
+.gal-nav button{
+  border:1px solid var(--line);background:none;color:var(--ink-soft);
+  border-radius:999px;width:38px;height:38px;cursor:pointer;font-size:16px;
+}
+.gal-nav button:hover{border-color:var(--oak);color:var(--oak)}
+
+/* מחירון */
+.price-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:6px;background:var(--paper-raised)}
+table{border-collapse:collapse;width:100%;min-width:520px}
+th,td{text-align:right;padding:14px 20px;border-bottom:1px solid var(--line);font-size:16px}
+th{font-family:var(--display);font-size:15px;color:var(--sage);font-weight:700}
+tbody tr:last-child td{border-bottom:none}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
+.note{font-size:14px;color:var(--ink-soft);margin:14px 0 0}
+
+/* המלצות */
+.quotes{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+blockquote{
+  margin:0;background:var(--paper-raised);border:1px solid var(--line);
+  border-inline-start:3px solid var(--sage);border-radius:6px;padding:24px 26px;
+}
+blockquote p{margin:0;font-family:var(--display);font-size:19px;line-height:1.5}
+blockquote footer{margin-top:14px;font-size:14px;color:var(--ink-soft)}
+@media(max-width:760px){.quotes{grid-template-columns:1fr}}
+
+/* יצירת קשר */
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+form{display:grid;gap:14px}
+.field{display:grid;gap:6px}
+label{font-size:14px;font-weight:700}
+input,select,textarea{
+  font-family:var(--body);font-size:16px;color:var(--ink);
+  background:var(--paper-raised);border:1px solid var(--line);border-radius:4px;
+  padding:11px 13px;width:100%;
+}
+input:focus-visible,select:focus-visible,textarea:focus-visible,
+.btn:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--oak);outline-offset:2px}
+textarea{resize:vertical;min-height:96px}
+.err{color:#c0462f;font-size:13px;font-weight:600;min-height:0}
+:root[data-theme="dark"] .err,:root:not([data-theme="light"]) .err{color:#f09277}
+.ok{
+  background:color-mix(in srgb,var(--sage) 16%,var(--paper-raised));
+  border:1px solid var(--sage);border-radius:6px;padding:18px 20px;font-weight:600;
+}
+.info dt{font-weight:700;margin-top:16px;font-size:14px;color:var(--sage)}
+.info dd{margin:2px 0 0}
+@media(max-width:860px){.contact{grid-template-columns:1fr;gap:28px}}
+
+footer.site{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--ink-soft);font-size:14px}
+.foot{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <div class="logo">
+      <svg viewBox="0 0 32 32" aria-hidden="true">
+        <rect x="2" y="2" width="28" height="28" rx="3" fill="none" stroke="currentColor" stroke-width="2"/>
+        <path d="M8 24c3-12 13-12 16 0" fill="none" stroke="currentColor" stroke-width="2"/>
+        <path d="M12 24c2-7 6-7 8 0" fill="none" stroke="currentColor" stroke-width="2"/>
+      </svg>
+      אלון ובן
+    </div>
+    <nav>
+      <a href="#work" class="hide-sm">עבודות</a>
+      <a href="#process" class="hide-sm">תהליך</a>
+      <a href="#prices">מחירון</a>
+      <a href="#contact">צרו קשר</a>
+      <button class="theme-btn" id="theme" type="button" aria-label="החלפת מצב בהיר/כהה">◐</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="hero">
+      <div>
+        <p class="eyebrow">נגרות אדריכלית · מודיעין</div>
+        <h1>רהיטים מעץ מלא, נמדדים בבית שלכם</h1>
+        <p class="lead">סטודיו נגרות קטן שבונה ספריות, מטבחים וארונות קיר לפי מידה. כל פריט נבנה מלוחות אלון או אגוז בעובי 26 מ״מ, עם חיבורי שקע ולשון ושכבת שמן קשה.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#contact">בקשת הצעת מחיר</a>
+          <a class="btn btn-ghost" href="#work">לראות עבודות</a>
+        </div>
+        <div class="facts">
+          <div class="fact"><b>14</b><span>שנים בסדנה</span></div>
+          <div class="fact"><b>260+</b><span>פרויקטים שהורכבו</span></div>
+          <div class="fact"><b>6–9</b><span>שבועות מהזמנה להרכבה</span></div>
+        </div>
+      </div>
+      <div class="hero-art">
+        <canvas id="grain" width="820" height="620" role="img" aria-label="איור של חיתוך רוחב בלוח עץ עם טבעות גדילה"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <section id="work">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">עבודות נבחרות</p>
+        <h2>שלושה פרויקטים מהשנה האחרונה</h2>
+        <p>כל פרויקט מתחיל במידה בבית ונגמר בהרכבה שלנו, כולל פילוס לרצפה ולקיר.</p>
+      </div>
+      <div class="gallery" id="gal">
+        <article class="shot">
+          <svg viewBox="0 0 320 190" aria-hidden="true">
+            <rect width="320" height="190" fill="#e8e0cf"/>
+            <rect x="30" y="24" width="260" height="142" fill="#b8884a"/>
+            <g stroke="#8a6334" stroke-width="3" fill="none">
+              <path d="M30 70h260M30 116h260M116 24v142M203 24v142"/>
+            </g>
+            <rect x="124" y="78" width="54" height="30" fill="#6f8276"/>
+          </svg>
+          <div class="cap"><h3>ספריית סלון, רעננה</h3><p>אלון אירופי · 3.4 מ׳ רוחב · 11 תאים</p></div>
+        </article>
+        <article class="shot">
+          <svg viewBox="0 0 320 190" aria-hidden="true">
+            <rect width="320" height="190" fill="#dfe3dc"/>
+            <rect x="24" y="96" width="272" height="70" fill="#9c6b3a"/>
+            <rect x="24" y="36" width="130" height="44" fill="#7d4e1f"/>
+            <rect x="178" y="36" width="118" height="44" fill="#7d4e1f"/>
+            <rect x="24" y="86" width="272" height="10" fill="#4a554e"/>
+            <circle cx="90" cy="131" r="5" fill="#e8e0cf"/>
+            <circle cx="230" cy="131" r="5" fill="#e8e0cf"/>
+          </svg>
+          <div class="cap"><h3>מטבח קומפקטי, מודיעין</h3><p>אגוז אמריקאי · משטח עבודה 2.8 מ׳</p></div>
+        </article>
+        <article class="shot">
+          <svg viewBox="0 0 320 190" aria-hidden="true">
+            <rect width="320" height="190" fill="#eae4d4"/>
+            <rect x="40" y="30" width="110" height="136" fill="#a5733f"/>
+            <rect x="162" y="30" width="118" height="136" fill="#8f6134"/>
+            <g stroke="#e8e0cf" stroke-width="2">
+              <path d="M95 30v136M221 30v136"/>
+            </g>
+            <rect x="86" y="92" width="18" height="4" fill="#2f3a33"/>
+            <rect x="212" y="92" width="18" height="4" fill="#2f3a33"/>
+          </svg>
+          <div class="cap"><h3>ארון קיר לחדר שינה</h3><p>דלתות הזזה · גובה 2.55 מ׳</p></div>
+        </article>
+        <article class="shot">
+          <svg viewBox="0 0 320 190" aria-hidden="true">
+            <rect width="320" height="190" fill="#e3e7e1"/>
+            <rect x="52" y="60" width="216" height="16" fill="#b8884a"/>
+            <rect x="68" y="76" width="18" height="86" fill="#8a6334"/>
+            <rect x="234" y="76" width="18" height="86" fill="#8a6334"/>
+            <rect x="52" y="112" width="216" height="10" fill="#6f8276"/>
+          </svg>
+          <div class="cap"><h3>שולחן עבודה תלוי</h3><p>אלון מלא · 1.6 מ׳ · ללא רגליים</p></div>
+        </article>
+      </div>
+      <div class="gal-nav">
+        <button type="button" id="prev" aria-label="הפריט הקודם">›</button>
+        <button type="button" id="next" aria-label="הפריט הבא">‹</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">מה אנחנו בונים</p>
+        <h2>שלושה סוגי עבודה</h2>
+      </div>
+      <div class="cards">
+        <div class="card">
+          <h3>ספריות וקירות אחסון</h3>
+          <p>תכנון לפי גובה התקרה והחלונות, עם מדפים בעובי 26 מ״מ שלא נכפפים גם בפתח של 90 ס״מ.</p>
+          <div class="tag">מ־7,400 ₪</div>
+        </div>
+        <div class="card">
+          <h3>מטבחים מעץ מלא</h3>
+          <p>חזיתות ומגירות מעץ, עם מסילות סמויות ואפשרות למשטח עבודה מאבן קיסר או מעץ שמוּן.</p>
+          <div class="tag">מ־19,000 ₪</div>
+        </div>
+        <div class="card">
+          <h3>שולחנות וריהוט בודד</h3>
+          <p>שולחנות אוכל, שידות וספסלי כניסה. חיבורי נגרות גלויים, בלי ברגים על פני העץ.</p>
+          <div class="tag">מ־3,900 ₪</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="process">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">איך זה עובד</p>
+        <h2>מהפגישה הראשונה ועד ההרכבה</h2>
+      </div>
+      <div class="steps">
+        <div class="step"><b>שלב 01</b><h3>מידה בבית</h3><p>ביקור של שעה, מודדים קירות, חשמל ופילוס רצפה. ללא עלות.</p></div>
+        <div class="step"><b>שלב 02</b><h3>שרטוט והצעה</h3><p>שרטוט חזית וחתך, בחירת עץ וגימור, הצעת מחיר מפורטת תוך 5 ימי עבודה.</p></div>
+        <div class="step"><b>שלב 03</b><h3>ייצור בסדנה</h3><p>4–6 שבועות. שולחים תמונות באמצע הדרך, לפני הגימור.</p></div>
+        <div class="step"><b>שלב 04</b><h3>הרכבה</h3><p>יום עבודה אחד בבית, פילוס, ניקוי וסרטון קצר של תחזוקה.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="prices">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">מחירון</p>
+        <h2>טווחי מחירים לפי סוג עבודה</h2>
+        <p>המחירים כוללים חומר, ייצור, גימור והרכבה, ואינם כוללים מע״מ. הטווח תלוי במין העץ ובמורכבות.</p>
+      </div>
+      <div class="price-wrap">
+        <table>
+          <thead>
+            <tr><th>פריט</th><th>עץ</th><th>טווח מחיר</th><th>זמן אספקה</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>ספרייה עד 3 מ׳</td><td>אלון אירופי</td><td class="num">7,400–12,800 ₪</td><td class="num">6 שבועות</td></tr>
+            <tr><td>ארון קיר עד 2.6 מ׳ גובה</td><td>אלון / אפר</td><td class="num">9,200–16,500 ₪</td><td class="num">7 שבועות</td></tr>
+            <tr><td>מטבח עד 4 מ׳</td><td>אגוז אמריקאי</td><td class="num">19,000–34,000 ₪</td><td class="num">9 שבועות</td></tr>
+            <tr><td>שולחן אוכל 1.8 מ׳</td><td>אלון מלא</td><td class="num">6,100–8,700 ₪</td><td class="num">5 שבועות</td></tr>
+            <tr><td>שידת כניסה</td><td>אפר / אורן</td><td class="num">3,900–5,400 ₪</td><td class="num">4 שבועות</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">תיקון או התאמה של רהיט קיים: 320 ₪ לשעת עבודה בסדנה, מינימום שעתיים.</p>
+    </div>
+  </section>
+
+  <section id="says">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">לקוחות</p>
+        <h2>מה אומרים אחרי ההרכבה</h2>
+      </div>
+      <div class="quotes">
+        <blockquote>
+          <p>הספרייה נכנסה למילימטר בין שני קירות לא ישרים, וזה בדיוק מה שהבטיחו בפגישת המידה.</p>
+          <footer>דני ק׳, רעננה · ספריית סלון</footer>
+        </blockquote>
+        <blockquote>
+          <p>המטבח הגיע באיחור של שבוע, אבל קיבלנו עדכון מראש והמגירות עובדות חלק אחרי שנה וחצי.</p>
+          <footer>משפחת לוי, מודיעין · מטבח אגוז</footer>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">צרו קשר</p>
+        <h2>נשמח לשמוע מה אתם מתכננים</h2>
+        <p>מלאו את הפרטים ונחזור אליכם ביום העבודה הבא, או התקשרו ישירות לסדנה.</p>
+      </div>
+      <div class="contact">
+        <form id="lead" novalidate>
+          <div class="field">
+            <label for="name">שם מלא</label>
+            <input id="name" name="name" type="text" autocomplete="name" placeholder="שם ושם משפחה">
+          </div>
+          <div class="field">
+            <label for="phone">טלפון</label>
+            <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="050-0000000">
+          </div>
+          <div class="field">
+            <label for="kind">סוג העבודה</label>
+            <select id="kind" name="kind">
+              <option>ספרייה או קיר אחסון</option>
+              <option>ארון קיר</option>
+              <option>מטבח</option>
+              <option>רהיט בודד</option>
+              <option>תיקון רהיט קיים</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="msg">פרטים נוספים</label>
+            <textarea id="msg" name="msg" placeholder="מידות משוערות, עיר, לוח זמנים"></textarea>
+          </div>
+          <p class="err" id="err" role="alert"></p>
+          <button class="btn btn-primary" type="submit">שליחת הפנייה</button>
+        </form>
+        <dl class="info">
+          <dt>הסדנה</dt>
+          <dd>האומן 14, אזור התעשייה מודיעין</dd>
+          <dt>טלפון</dt>
+          <dd><a href="tel:+972500000000">050-000-0000</a></dd>
+          <dt>דוא״ל</dt>
+          <dd><a href="mailto:studio@alon-uven.example">studio@alon-uven.example</a></dd>
+          <dt>שעות</dt>
+          <dd>א׳–ה׳ 08:00–17:00 · ו׳ בתיאום</dd>
+          <dt>ביקור בסדנה</dt>
+          <dd>אפשר לראות דוגמאות עץ וגימורים, בתיאום מראש.</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap foot">
+    <div>נגריית אלון ובן · ח.פ. 00000000 · אתר לדוגמה</div>
+    <div>האומן 14, מודיעין · 050-000-0000</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // מצב בהיר/כהה
+  var root=document.documentElement, btn=document.getElementById('theme');
+  function current(){
+    var set=root.getAttribute('data-theme');
+    if(set) return set;
+    return window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+  }
+  btn.addEventListener('click',function(){
+    var next=current()==='dark'?'light':'dark';
+    root.setAttribute('data-theme',next);
+    try{localStorage.setItem('alon-theme',next);}catch(e){}
+  });
+  try{
+    var saved=localStorage.getItem('alon-theme');
+    if(saved==='dark'||saved==='light') root.setAttribute('data-theme',saved);
+  }catch(e){}
+
+  // גלריה
+  var gal=document.getElementById('gal');
+  function step(dir){
+    var card=gal.querySelector('.shot');
+    if(!card) return;
+    gal.scrollBy({left:dir*(card.offsetWidth+16),behavior:'smooth'});
+  }
+  document.getElementById('next').addEventListener('click',function(){step(-1);});
+  document.getElementById('prev').addEventListener('click',function(){step(1);});
+  gal.setAttribute('tabindex','0');
+  gal.addEventListener('keydown',function(e){
+    if(e.key==='ArrowLeft'){e.preventDefault();step(-1);}
+    if(e.key==='ArrowRight'){e.preventDefault();step(1);}
+  });
+
+  // טופס
+  var form=document.getElementById('lead'), err=document.getElementById('err');
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var name=form.name.value.trim(), phone=form.phone.value.replace(/[^0-9]/g,'');
+    if(name.length<2){err.textContent='נא למלא שם מלא.';form.name.focus();return;}
+    if(phone.length<9){err.textContent='נא למלא מספר טלפון תקין.';form.phone.focus();return;}
+    err.textContent='';
+    var ok=document.createElement('div');
+    ok.className='ok';
+    ok.textContent='תודה '+name+', הפנייה נרשמה. זה אתר לדוגמה, ולכן ההודעה לא נשלחת לאף מקום.';
+    form.replaceWith(ok);
+  });
+
+  // איור טבעות עץ
+  var c=document.getElementById('grain');
+  if(c&&c.getContext){
+    var x=c.getContext('2d'), w=c.width, h=c.height;
+    x.fillStyle='#c79355'; x.fillRect(0,0,w,h);
+    var cx=w*0.62, cy=h*1.12;
+    for(var r=20;r<1500;r+=9+Math.sin(r/70)*4){
+      x.beginPath();
+      for(var a=Math.PI;a<=Math.PI*2.02;a+=0.02){
+        var wob=Math.sin(a*3+r/55)*7+Math.sin(a*7+r/23)*3;
+        var px=cx+Math.cos(a)*(r+wob)*1.35, py=cy+Math.sin(a)*(r+wob);
+        if(a===Math.PI) x.moveTo(px,py); else x.lineTo(px,py);
+      }
+      x.strokeStyle=(r%27<9)?'rgba(108,70,30,0.55)':'rgba(140,96,44,0.3)';
+      x.lineWidth=(r%27<9)?2.4:1.3;
+      x.stroke();
+    }
+    for(var i=0;i<2600;i++){
+      x.fillStyle='rgba(90,58,24,'+(Math.random()*0.07)+')';
+      x.fillRect(Math.random()*w,Math.random()*h,Math.random()*26,1);
+    }
+    var g=x.createLinearGradient(0,0,w,h);
+    g.addColorStop(0,'rgba(255,245,225,0.22)');
+    g.addColorStop(1,'rgba(60,38,16,0.2)');
+    x.fillStyle=g; x.fillRect(0,0,w,h);
+  }
+})();
+</script>
+</body>
+</html>
