@@ -1,8 +1,10 @@
 {
   // אתר סטטי המוגש כ-Worker עם Static Assets.
   // Cloudflare Workers Builds מזהה את הקובץ הזה אוטומטית בכל דחיפה ל-main.
-  "name": "nagariyat-alon",
+  "name": "test-cluode",
   "compatibility_date": "2026-11-01",
+  // מבקש כתובת ציבורית מסוג <name>.<subdomain>.workers.dev בכל פריסה.
+  "workers_dev": true,
   "assets": {
     "directory": "./public",
     "html_handling": "auto-trailing-slash",
